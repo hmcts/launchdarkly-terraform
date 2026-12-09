@@ -135,6 +135,7 @@ projects = [
     additional_environments = [
       "Staging",
       "Demo",
+      "Demo-R1c",
       "PerfTest",
       "Ithc",
       "Dev",
