@@ -7,7 +7,6 @@ variable "environment" {
 }
 
 variable "secure_mode" {
-  type    = boolean
   default = false
 }
 
