@@ -57,7 +57,7 @@ stages:
             parameters:
               keyvaultName: 'infra-vault-nonprod'
               keyvaultSecret: 'azure-devops-sp-token'
-              serviceConnection: 'azurerm-sandbox'
+              serviceConnection: 'DCD-CFT-Sandbox-WIF'
 
   - stage: GetArtifacts
     jobs:
