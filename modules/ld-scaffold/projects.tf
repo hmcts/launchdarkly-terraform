@@ -5,7 +5,6 @@ resource "launchdarkly_project" "project" {
   }
   key         = each.value.name
   name        = lookup(each.value, "display_name", each.value.name)
-  secure_mode = lookup(each.value, "secure_mode", false)
 
   tags = var.tags
 
@@ -19,6 +18,7 @@ resource "launchdarkly_project" "project" {
       key   = lower(environments.value)
       color = "0a8b2f"
       tags  = var.tags
+      secure_mode = lookup(each.value, "secure_mode", false)
     }
   }
 }
