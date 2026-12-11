@@ -21,5 +21,5 @@ resource "launchdarkly_project" "project" {
     }
   }
 
-  secure_mode = var.secure_mode
+  secure_mode = lookup(each.value, "secure_mode", false)
 }
