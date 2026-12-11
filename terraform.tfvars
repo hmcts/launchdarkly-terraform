@@ -154,6 +154,7 @@ projects = [
       "Dev",
     ]
   },
+    secure_mode = true
   {
     name          = "PCS"
     display_name  = "Possession Claim Service"
