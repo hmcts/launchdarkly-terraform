@@ -3,8 +3,9 @@ resource "launchdarkly_project" "project" {
     for project in var.project :
     project.name => project
   }
-  key  = each.value.name
-  name = lookup(each.value, "display_name", each.value.name)
+  key         = each.value.name
+  name        = lookup(each.value, "display_name", each.value.name)
+  secure_mode = lookup(each.value, "secure_mode", false)
 
   tags = var.tags
 
@@ -20,6 +21,4 @@ resource "launchdarkly_project" "project" {
       tags  = var.tags
     }
   }
-
-  secure_mode = lookup(each.value, "secure_mode", false)
 }
