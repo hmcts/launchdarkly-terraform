@@ -3,8 +3,8 @@ resource "launchdarkly_project" "project" {
     for project in var.project :
     project.name => project
   }
-  key         = each.value.name
-  name        = lookup(each.value, "display_name", each.value.name)
+  key  = each.value.name
+  name = lookup(each.value, "display_name", each.value.name)
 
   tags = var.tags
 
@@ -18,7 +18,11 @@ resource "launchdarkly_project" "project" {
       key   = lower(environments.value)
       color = "0a8b2f"
       tags  = var.tags
-      secure_mode = lookup(each.value, "secure_mode", false)
+      secure_mode = lookup(
+        lookup(each.value, "secure_mode", {}),
+        environments.value,
+        false
+      )
     }
   }
 }

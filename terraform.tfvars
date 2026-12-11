@@ -153,14 +153,16 @@ projects = [
       "Ithc",
       "Dev",
     ]
-    secure_mode = true  
+    secure_mode = {
+      Dev = true
+    }
   },
   {
     name          = "PCS"
     display_name  = "Possession Claim Service"
     azuread_group = "DTS Possession Claim Service"
   },
-  { 
+  {
     name          = "CaTH",
     display_name  = "Courts and Tribunal Hearing Service",
     azuread_group = "DTS PIP Non-Prod"
