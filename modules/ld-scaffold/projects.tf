@@ -20,4 +20,6 @@ resource "launchdarkly_project" "project" {
       tags  = var.tags
     }
   }
+
+  secure_mode = var.secure_mode
 }
