@@ -79,6 +79,12 @@ resource "launchdarkly_custom_role" "roles" {
     resources = ["proj/${each.value.name}:env/*:segment/*"]
     actions   = ["*"]
   }
+
+  policy_statements {
+    effect    = "allow"
+    resources = ["proj/${each.value.name}:env/test:sdk-key/*"]
+    actions   = ["*"]
+  }
 }
 
 resource "launchdarkly_custom_role" "admin" {
