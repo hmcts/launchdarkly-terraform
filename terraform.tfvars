@@ -134,6 +134,7 @@ projects = [
     admin_azuread_group = "DTS LaunchDarkly Opal Admin"
     additional_environments = [
       "Staging",
+      "Staging-ptl",
       "Demo",
       "Demo-R1c",
       "PerfTest",
